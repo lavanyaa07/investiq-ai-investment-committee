@@ -1,0 +1,126 @@
+.card {
+  cursor: default;
+}
+
+.card:hover {
+  transform: none;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.gradeBadge {
+  font-size: 24px;
+  font-weight: 900;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: -0.04em;
+}
+
+.body {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Gauge */
+.gaugeWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.gauge {
+  overflow: visible;
+}
+
+.gaugeValue {
+  font-size: 32px;
+  font-weight: 900;
+  font-family: var(--font-sans);
+  letter-spacing: -0.04em;
+}
+
+.gaugeMax {
+  font-size: 12px;
+  font-family: var(--font-sans);
+}
+
+.gaugeLabel {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Breakdown */
+.breakdown {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.scoreRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: fadeInUp 0.5s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.scoreLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.scoreName {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.scoreValue {
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreDesc {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}

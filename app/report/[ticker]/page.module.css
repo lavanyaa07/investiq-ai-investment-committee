@@ -1,0 +1,357 @@
+/* Topbar */
+.topbar {
+  padding-top: 64px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 64px;
+  z-index: 50;
+}
+
+.topbarInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 52px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.breadcrumbLink {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 150ms;
+}
+
+.breadcrumbLink:hover { color: var(--text-secondary); }
+.breadcrumbSep        { color: var(--text-muted); font-size: 11px; }
+.breadcrumbCurrent    { color: var(--text-muted); }
+.breadcrumbTicker     { color: var(--accent-primary); font-weight: 700; font-family: 'Courier New', monospace; letter-spacing: 0.04em; }
+
+.searchMini {
+  max-width: 360px;
+  width: 100%;
+}
+
+/* Loading */
+.loadingContainer {
+  padding-top: 64px;
+}
+
+/* Main */
+.main {
+  padding: 48px 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Tabs ─────────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  width: fit-content;
+  flex-wrap: wrap;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 200ms ease;
+  white-space: nowrap;
+  position: relative;
+}
+
+.tab:hover { color: var(--text-secondary); }
+
+.activeTab {
+  background: var(--accent-primary) !important;
+  color: white !important;
+  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.35);
+}
+
+.tabIcon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.aiBadge {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(135deg, #6366f1, #06b6d4);
+  color: white;
+  padding: 1px 5px;
+  border-radius: 4px;
+  line-height: 1.6;
+}
+
+/* ── Overview ─────────────────────────────────────────────────────────── */
+.overviewGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.spanFull { width: 100%; }
+
+/* ── AI Committee Section ─────────────────────────────────────────────── */
+.committeeSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.committeeSectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.committeeTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* AI Pulse animation */
+.aiPulse {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.aiPulseDot {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+}
+
+.aiPulseRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent-primary);
+  animation: aiPulse 2s ease-out infinite;
+}
+
+@keyframes aiPulse {
+  0%   { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.committeeTitle {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.committeeSubtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.6;
+  max-width: 680px;
+}
+
+/* Pipeline diagram */
+.pipelineRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.pipelineStep {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 5px 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.pipelineStepFinal {
+  color: var(--accent-primary);
+  background: rgba(99, 102, 241, 0.08);
+  border-color: rgba(99, 102, 241, 0.25);
+}
+
+.pipelineArrow {
+  color: var(--text-muted);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* Agents grid — 3 columns */
+.agentsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Committee divider */
+.committeeDivider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.committeeDividerLine {
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.committeeDividerLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-primary);
+  background: var(--bg-card);
+  padding: 6px 16px;
+  border-radius: 99px;
+  border: 1px solid rgba(99,102,241,0.25);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+/* ── Financials ─────────────────────────────────────────────────────────── */
+.financialsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.financialsHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sectionTitle {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sectionSubtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.financialsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ── News ──────────────────────────────────────────────────────────────── */
+.newsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.newsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sentimentSummary {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sentimentChip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.03em;
+  text-transform: capitalize;
+}
+
+.newsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Disclaimer */
+.disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.disclaimerIcon {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .agentsGrid     { grid-template-columns: 1fr; }
+  .financialsGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .topbar { position: static; }
+  .topbarInner { flex-direction: column; height: auto; padding: 12px 0; }
+  .searchMini { max-width: 100%; }
+  .financialsGrid { grid-template-columns: 1fr; }
+  .tabs { overflow-x: auto; width: 100%; }
+  .tab { padding: 7px 12px; font-size: 12px; }
+  .main { padding-top: 28px; }
+  .pipelineRow { gap: 6px; }
+  .pipelineArrow { display: none; }
+  .agentsGrid { grid-template-columns: 1fr; }
+}
